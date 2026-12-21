@@ -1,4 +1,4 @@
-const CACHE='life-hub-v1';
+const CACHE='life-hub-v2';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./fox-icon.png','./fox-banner.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)));self.skipWaiting()});
 self.addEventListener('activate',event=>{event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))),self.clients.claim()]))});
